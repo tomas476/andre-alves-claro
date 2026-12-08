@@ -1,6 +1,6 @@
-:HL["/andre-alves-claro/_next/static/chunks/062e8fjqd6wc-.css","style"]
+:HL["/andre-alves-claro/_next/static/chunks/38s2xfk1zk58o.css","style"]
 :HL["/andre-alves-claro/_next/static/chunks/0epk0v-ktw8_n.css","style"]
 :HL["/andre-alves-claro/_next/static/media/10a4c8eca0b9ce81-s.p.0rrr4v4rsoo3q.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/andre-alves-claro/_next/static/media/28f82cd8566a528f-s.p.14og3_uq6yls0.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/andre-alves-claro/_next/static/media/c47649aa31f9e140-s.p.3lxpqujs87tck.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"(en)","param":null,"prefetchHints":4208,"slots":{"children":{"name":"en","param":null,"prefetchHints":4192,"slots":{"children":{"name":"properties","param":null,"prefetchHints":4192,"slots":{"children":{"name":"slug","param":{"type":"d","key":"armazem-mouratos-55","siblings":[]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}}}}}},"staleTime":300,"buildId":"REaaQP3StEHBkqlwhyvCj"}
+0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"(en)","param":null,"prefetchHints":4208,"slots":{"children":{"name":"en","param":null,"prefetchHints":4192,"slots":{"children":{"name":"properties","param":null,"prefetchHints":4192,"slots":{"children":{"name":"slug","param":{"type":"d","key":"armazem-mouratos-55","siblings":[]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}}}}}},"staleTime":300,"buildId":"MC6Whu5LyicjTzojWpfOW"}
