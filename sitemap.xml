@@ -58,23 +58,59 @@
 </url>
 <url>
 <loc>https://tomas476.github.io/andre-alves-claro/simuladores/</loc>
+<xhtml:link rel="alternate" hreflang="pt-PT" href="https://tomas476.github.io/andre-alves-claro/simuladores/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://tomas476.github.io/andre-alves-claro/en/calculators/" />
 <lastmod>2026-11-29T00:00:00.000Z</lastmod>
 <priority>0.6</priority>
+</url>
+<url>
+<loc>https://tomas476.github.io/andre-alves-claro/en/calculators/</loc>
+<xhtml:link rel="alternate" hreflang="pt-PT" href="https://tomas476.github.io/andre-alves-claro/simuladores/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://tomas476.github.io/andre-alves-claro/en/calculators/" />
+<lastmod>2026-11-29T00:00:00.000Z</lastmod>
+<priority>0.39999999999999997</priority>
 </url>
 <url>
 <loc>https://tomas476.github.io/andre-alves-claro/simuladores/credito-habitacao/</loc>
+<xhtml:link rel="alternate" hreflang="pt-PT" href="https://tomas476.github.io/andre-alves-claro/simuladores/credito-habitacao/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://tomas476.github.io/andre-alves-claro/en/calculators/mortgage/" />
 <lastmod>2026-11-29T00:00:00.000Z</lastmod>
 <priority>0.6</priority>
+</url>
+<url>
+<loc>https://tomas476.github.io/andre-alves-claro/en/calculators/mortgage/</loc>
+<xhtml:link rel="alternate" hreflang="pt-PT" href="https://tomas476.github.io/andre-alves-claro/simuladores/credito-habitacao/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://tomas476.github.io/andre-alves-claro/en/calculators/mortgage/" />
+<lastmod>2026-11-29T00:00:00.000Z</lastmod>
+<priority>0.39999999999999997</priority>
 </url>
 <url>
 <loc>https://tomas476.github.io/andre-alves-claro/simuladores/imt/</loc>
+<xhtml:link rel="alternate" hreflang="pt-PT" href="https://tomas476.github.io/andre-alves-claro/simuladores/imt/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://tomas476.github.io/andre-alves-claro/en/calculators/imt/" />
 <lastmod>2026-11-29T00:00:00.000Z</lastmod>
 <priority>0.6</priority>
 </url>
 <url>
+<loc>https://tomas476.github.io/andre-alves-claro/en/calculators/imt/</loc>
+<xhtml:link rel="alternate" hreflang="pt-PT" href="https://tomas476.github.io/andre-alves-claro/simuladores/imt/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://tomas476.github.io/andre-alves-claro/en/calculators/imt/" />
+<lastmod>2026-11-29T00:00:00.000Z</lastmod>
+<priority>0.39999999999999997</priority>
+</url>
+<url>
 <loc>https://tomas476.github.io/andre-alves-claro/simuladores/mais-valias/</loc>
+<xhtml:link rel="alternate" hreflang="pt-PT" href="https://tomas476.github.io/andre-alves-claro/simuladores/mais-valias/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://tomas476.github.io/andre-alves-claro/en/calculators/capital-gains/" />
 <lastmod>2026-11-29T00:00:00.000Z</lastmod>
 <priority>0.6</priority>
+</url>
+<url>
+<loc>https://tomas476.github.io/andre-alves-claro/en/calculators/capital-gains/</loc>
+<xhtml:link rel="alternate" hreflang="pt-PT" href="https://tomas476.github.io/andre-alves-claro/simuladores/mais-valias/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://tomas476.github.io/andre-alves-claro/en/calculators/capital-gains/" />
+<lastmod>2026-11-29T00:00:00.000Z</lastmod>
+<priority>0.39999999999999997</priority>
 </url>
 <url>
 <loc>https://tomas476.github.io/andre-alves-claro/zonas/turquel/</loc>
