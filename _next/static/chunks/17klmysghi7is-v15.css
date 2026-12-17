@@ -464,7 +464,7 @@ html body .topo.topo--foto-pc .topo__foto{width:min(56vw,960px)}
 
 /* v16r: sem a linha do WhatsApp no formulário; o azul do VENDIDO desce e funde-se devagar no claro (computador) */
 .form-av>.form-av__garantia{display:none}
-@media(min-width:1100px){#cena-vender+#avaliar .avaliar__faixa,#cena-vender+#avaliar:has(.ondas[data-ligado]) .avaliar__faixa{height:900px;margin-bottom:-600px;bottom:auto;background:linear-gradient(var(--noite) 0,var(--noite) 62.2%,color-mix(in oklab,var(--noite) 89.6%,var(--papel)) 66.0%,color-mix(in oklab,var(--noite) 64.8%,var(--papel)) 69.8%,color-mix(in oklab,var(--noite) 35.2%,var(--papel)) 73.6%,color-mix(in oklab,var(--noite) 10.4%,var(--papel)) 77.3%,color-mix(in oklab,var(--noite) 0%,var(--papel)) 81.1%,color-mix(in oklab,var(--papel) 84.4%,#0000) 85.8%,color-mix(in oklab,var(--papel) 50.0%,#0000) 90.6%,color-mix(in oklab,var(--papel) 15.6%,#0000) 95.3%,color-mix(in oklab,var(--papel) 0%,#0000) 100.0%) !important}}
+@media(min-width:1100px){#cena-vender+#avaliar .avaliar__faixa,#cena-vender+#avaliar:has(.ondas[data-ligado]) .avaliar__faixa{height:900px;margin-bottom:-600px;bottom:auto;background:linear-gradient(var(--noite) 0,var(--noite) 57.8%,color-mix(in oklab,var(--noite) 93.9%,#0000) 62.4%,color-mix(in oklab,var(--noite) 78.4%,#0000) 67.1%,color-mix(in oklab,var(--noite) 57.5%,#0000) 71.8%,color-mix(in oklab,var(--noite) 35.2%,#0000) 76.4%,color-mix(in oklab,var(--noite) 15.6%,#0000) 81.1%,color-mix(in oklab,var(--noite) 2.8%,#0000) 85.8%,color-mix(in oklab,var(--noite) 0%,#0000) 88.9%,#0000 100%) !important}}
 
 /* v16s: computador, frase à esquerda e formulário à direita, mais acima; o passo 1 enche o cartão sem buraco branco */
 .av-lado{display:none}
@@ -481,7 +481,7 @@ html body .topo.topo--foto-pc .topo__foto{width:min(56vw,960px)}
 .form-av.av-a>.form-corpo:not([hidden])>fieldset.grupo:first-child{flex:1 1 auto;display:flex;flex-direction:column}
 .form-av.av-a>.form-corpo:not([hidden])>fieldset.grupo:first-child>.chips--tiles{flex:1 1 auto;grid-auto-rows:1fr;align-content:stretch;align-items:stretch}
 .form-av.av-a>.form-corpo:not([hidden])>fieldset.grupo:first-child .chip>span{height:100%}
-@media(min-width:1100px){#cena-vender+#avaliar .ondas{-webkit-mask:linear-gradient(#0000 0,#0000 600px,#000 820px,#000 88%,#0000 100%);mask:linear-gradient(#0000 0,#0000 600px,#000 820px,#000 88%,#0000 100%)}}
+@media(min-width:1100px){#cena-vender+#avaliar .ondas{-webkit-mask:linear-gradient(#0000 0,#0000 380px,#000 640px,#000 93%,#0000 100%);mask:linear-gradient(#0000 0,#0000 380px,#000 640px,#000 93%,#0000 100%)}}
 @media(min-width:1100px){#cena-vender+#avaliar .form-av.av-a>.form-corpo:not([hidden])>fieldset.grupo:first-child>.chips--tiles{grid-template-columns:repeat(2,minmax(0,1fr))}#cena-vender+#avaliar .form-av.av-a>.form-corpo:not([hidden])>fieldset.grupo:first-child .chip>span{min-height:128px;flex-direction:column;justify-content:center;gap:10px}}
 @media(min-width:1100px){
 #cena-vender+#avaliar>.contentor{padding-bottom:150px;align-items:start}
