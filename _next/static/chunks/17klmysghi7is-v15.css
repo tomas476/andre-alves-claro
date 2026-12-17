@@ -154,3 +154,6 @@ html body .topo.topo--foto-pc .topo__foto{top:calc(var(--nav-total,80px) - 30px)
 .redes:after{background-image:url(/andre-alves-claro/fotos/mao-telemovel-1200.webp)}
 .redes:after{background-image:url(/andre-alves-claro/fotos/mao-telemovel-1200.webp?v=limpo)}
 .redes:after{filter:none}
+/* v15e: os três passos saem da home (o método completo vive no Vender, «Como trabalho»); fica o botão */
+#cena-vender .passos-v{display:none}
+@media (min-width:900px){#cena-vender .cena__grelha{grid-template-rows:auto auto auto}#cena-vender .cena__cta{grid-area:auto;grid-column:1;margin-top:clamp(28px,3vw,44px)}}
