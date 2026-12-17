@@ -16,7 +16,7 @@ function liga3(f){var cs=f.querySelectorAll(':scope>.form-corpo');var c=cs[2];if
  v.onclick=function(){f.classList.add('c-a');f.classList.remove('c-b')};
 }
 /* o cartão guarda a altura do formulário original, para o fundo da secção não mudar */
-function mede(){document.querySelectorAll('form.form-av').forEach(function(f){var cl=f.className,bs=f.querySelectorAll('.av-voltar,.av-continuar');f.style.minHeight='';f.className='form-av';bs.forEach(function(b){b.style.display='none'});var h=f.offsetHeight;f.className=cl;bs.forEach(function(b){b.style.display=''});if(h>0&&innerWidth>=700)f.style.minHeight=h+'px'})}
-function corre(){document.querySelectorAll('form.form-av').forEach(liga3);document.querySelectorAll('form.form-av').forEach(liga);mede()}
-var n=0,i=setInterval(function(){corre();if(++n>40)clearInterval(i)},300);addEventListener('load',corre);var rz;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(mede,200)});
+function mede(){document.querySelectorAll('form.form-av').forEach(function(f){if(innerWidth<700){f.style.minHeight='';return}var k=f.cloneNode(true);k.className='form-av';k.removeAttribute('id');k.style.cssText='position:absolute;left:-9999px;top:0;visibility:hidden;pointer-events:none;min-height:0;width:'+f.getBoundingClientRect().width+'px';k.querySelectorAll('.av-voltar,.av-continuar').forEach(function(b){b.remove()});k.querySelectorAll('.form-av__garantia').forEach(function(g){g.style.display='flex'});k.querySelectorAll('[id]').forEach(function(e){e.removeAttribute('id')});f.parentNode.appendChild(k);var h=k.offsetHeight;k.remove();if(h>0&&f.dataset.avh!=h){f.dataset.avh=h;f.style.minHeight=h+'px'}})}
+function corre(){document.querySelectorAll('form.form-av').forEach(liga3);document.querySelectorAll('form.form-av').forEach(liga)}
+var n=0,i=setInterval(function(){corre();if(++n>40)clearInterval(i)},300);addEventListener('load',function(){corre();mede()});setTimeout(mede,600);var rz;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(mede,200)});
 })();
