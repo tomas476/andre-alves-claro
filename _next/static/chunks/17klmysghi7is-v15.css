@@ -456,7 +456,7 @@ html body .topo.topo--foto-pc .topo__foto{width:min(56vw,960px)}
 .form-av.c-b>.av-c3:not([hidden])>.av-voltar--c{display:inline-flex}
 .form-av.c-b>.av-c3:not([hidden])>.av-continuar{display:none}
 .form-av.c-b>.av-c3:not([hidden]){animation:avEntra .35s ease both}
-.form-av>.form-corpo:not([hidden]){flex:1 1 auto;align-content:center}
+.form-av>.form-corpo:not([hidden]){flex:1 1 auto}
 .form-av>.form-acoes{margin-top:22px}
 .form-av.av-a>.form-corpo:not([hidden])>fieldset.grupo:first-child .chip>span{min-height:clamp(96px,9vw,132px);font-size:1.05rem}
 .form-av.av-a>.form-corpo:not([hidden])>fieldset.grupo:first-child .chip svg{width:30px;height:30px}
@@ -464,4 +464,30 @@ html body .topo.topo--foto-pc .topo__foto{width:min(56vw,960px)}
 
 /* v16r: sem a linha do WhatsApp no formulário; o azul do VENDIDO desce e funde-se devagar no claro (computador) */
 .form-av>.form-av__garantia{display:none}
-@media(min-width:1100px){#cena-vender+#avaliar .avaliar__faixa{height:640px;margin-bottom:-290px;bottom:auto;background:linear-gradient(var(--noite) 0,var(--noite) 50.3%,color-mix(in oklab,var(--noite) 89.6%,var(--papel)) 60.2%,color-mix(in oklab,var(--noite) 64.8%,var(--papel)) 70.2%,color-mix(in oklab,var(--noite) 35.2%,var(--papel)) 80.1%,color-mix(in oklab,var(--noite) 10.4%,var(--papel)) 90.1%,color-mix(in oklab,var(--noite) 0%,var(--papel)) 100.0%)}}
+@media(min-width:1100px){#cena-vender+#avaliar .avaliar__faixa,#cena-vender+#avaliar:has(.ondas[data-ligado]) .avaliar__faixa{height:900px;margin-bottom:-600px;bottom:auto;background:linear-gradient(var(--noite) 0,var(--noite) 62.2%,color-mix(in oklab,var(--noite) 89.6%,var(--papel)) 66.0%,color-mix(in oklab,var(--noite) 64.8%,var(--papel)) 69.8%,color-mix(in oklab,var(--noite) 35.2%,var(--papel)) 73.6%,color-mix(in oklab,var(--noite) 10.4%,var(--papel)) 77.3%,color-mix(in oklab,var(--noite) 0%,var(--papel)) 81.1%,color-mix(in oklab,var(--papel) 84.4%,#0000) 85.8%,color-mix(in oklab,var(--papel) 50.0%,#0000) 90.6%,color-mix(in oklab,var(--papel) 15.6%,#0000) 95.3%,color-mix(in oklab,var(--papel) 0%,#0000) 100.0%) !important}}
+
+/* v16s: computador, frase à esquerda e formulário à direita, mais acima; o passo 1 enche o cartão sem buraco branco */
+.av-lado{display:none}
+@media(min-width:1100px){
+#cena-vender+#avaliar>.contentor{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(48px,6vw,120px);align-items:center;position:relative}
+#cena-vender+#avaliar .avaliar__cartao{margin:0;width:auto;max-width:none}
+#cena-vender+#avaliar .av-lado{display:block;color:var(--noite)}
+.av-lado__rotulo{font:600 .78rem/1 var(--font-hanken,inherit);letter-spacing:.18em;text-transform:uppercase;color:var(--vermelho,#dc1c2e);margin:0 0 18px}
+.av-lado__t{font-family:var(--font-bodoni,"Bodoni Moda",serif);font-weight:500;font-size:clamp(2.6rem,3.8vw,4.4rem);line-height:1.02;letter-spacing:-.01em;margin:0 0 20px;color:var(--noite)}
+.av-lado__t em{color:var(--vermelho,#dc1c2e)}
+.av-lado__p{font-size:1.08rem;line-height:1.6;max-width:30ch;margin:0;color:color-mix(in oklab,var(--noite) 78%,#fff)}
+}
+.form-av.av-a>.form-corpo:not([hidden]){display:flex;flex-direction:column}
+.form-av.av-a>.form-corpo:not([hidden])>fieldset.grupo:first-child{flex:1 1 auto;display:flex;flex-direction:column}
+.form-av.av-a>.form-corpo:not([hidden])>fieldset.grupo:first-child>.chips--tiles{flex:1 1 auto;grid-auto-rows:1fr;align-content:stretch;align-items:stretch}
+.form-av.av-a>.form-corpo:not([hidden])>fieldset.grupo:first-child .chip>span{height:100%}
+@media(min-width:1100px){#cena-vender+#avaliar .ondas{-webkit-mask:linear-gradient(#0000 0,#0000 600px,#000 820px,#000 88%,#0000 100%);mask:linear-gradient(#0000 0,#0000 600px,#000 820px,#000 88%,#0000 100%)}}
+@media(min-width:1100px){#cena-vender+#avaliar .form-av.av-a>.form-corpo:not([hidden])>fieldset.grupo:first-child>.chips--tiles{grid-template-columns:repeat(2,minmax(0,1fr))}#cena-vender+#avaliar .form-av.av-a>.form-corpo:not([hidden])>fieldset.grupo:first-child .chip>span{min-height:128px;flex-direction:column;justify-content:center;gap:10px}}
+@media(min-width:1100px){
+#cena-vender+#avaliar>.contentor{padding-bottom:150px;align-items:start}
+#cena-vender+#avaliar .av-lado{padding-top:64px}
+#cena-vender+#avaliar .av-lado__t{color:#fff}
+#cena-vender+#avaliar .av-lado__t em{color:#f0525f}
+#cena-vender+#avaliar .av-lado__p{color:#ffffffc7}
+#cena-vender+#avaliar .av-lado__rotulo{color:#f0525f}
+}
