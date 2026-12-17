@@ -257,3 +257,5 @@ html body .provas .provas__foto:before{width:min(92%,360px);height:auto;aspect-r
 html body .vender-prova .prova__foto img{aspect-ratio:1368/1760;object-fit:contain;object-position:50% 100%;border-radius:0 0 28px 28px;box-shadow:none;filter:drop-shadow(0 24px 28px #0b153040)}
 @media (min-width:900px){.vender-prova .prova__foto{max-width:520px;justify-self:center;width:100%}}
 @media (max-width:899px){html body .vender-prova .prova__foto img{aspect-ratio:1368/1500;object-position:50% 0}.vender-prova .prova__foto{max-width:420px;margin-inline:auto}}
+/* v15n: simuladores, limite esquerdo do portátil mais visível (degradê mais curto) */
+@media (min-width:900px){html body .topo.topo--foto-pc .topo__foto img{-webkit-mask-image:linear-gradient(to bottom,#0000 0,#000 30%),linear-gradient(to right,#0000 0,#000 13%);mask-image:linear-gradient(to bottom,#0000 0,#000 30%),linear-gradient(to right,#0000 0,#000 13%);-webkit-mask-composite:source-in;mask-composite:intersect}}
