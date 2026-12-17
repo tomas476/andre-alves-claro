@@ -378,3 +378,6 @@ html[data-vista=lista] .casa__corpo{padding:0;gap:6px}
 html[data-vista=lista] .casa__titulo{font-size:clamp(1.05rem,2vw,1.5rem);line-height:1.15}
 @media (max-width:899px){html[data-vista=lista] .casa__seta,html[data-vista=lista] .casa__conta{display:none}html[data-vista=lista] .casa__tipo{font-size:.68rem;padding:4px 8px;top:8px;left:8px}html[data-vista=lista] .casa__foto img{aspect-ratio:1/1;object-fit:cover}html[data-vista=lista] .casa__titulo{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}}
 @media (max-width:899px){.carteira__filtros .carteira__pilulas{flex:none;width:100%}.vista{margin-top:-2px}}
+/* v16d: mais ar entre o corte da secção e «Quanto vale a sua casa?» */
+@media (min-width:1100px){#cena-vender+#avaliar .avaliar__cabeca{padding-top:clamp(44px,3.6vw,68px)}}
+.pagina-bloco+#avaliar .avaliar__cabeca{padding-top:clamp(36px,4.2vw,72px)}
