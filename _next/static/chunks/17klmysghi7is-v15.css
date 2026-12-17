@@ -494,3 +494,34 @@ html body .topo.topo--foto-pc .topo__foto{width:min(56vw,960px)}
 /* v16v: computador, sem «Quanto vale a sua casa?» ao lado do VENDIDO (fica só para leitores de ecrã) */
 @media(min-width:1100px){#cena-vender+#avaliar .avaliar__cabeca>div:has(>#avaliar-t){position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;padding:0;margin:-1px}}
 @media(min-width:1100px){#cena-vender+#avaliar .avaliar__cabeca:before{display:none!important}}
+/* v16y prémios: escada em miniatura, tudo à vista, cartão ao tocar */
+#premios .premios__deslize{display:none!important}
+#premios .pv{--rosa:#ff8a92;margin-top:26px;grid-column:1/-1;width:100%;box-sizing:border-box;position:relative;color:#fff;font-family:"Hanken Grotesk",system-ui,sans-serif}
+#premios .pv button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+#premios .pv-ic{filter:invert(1) hue-rotate(180deg) brightness(1.08);width:26px;height:26px;object-fit:contain;flex:none}
+#premios .pv-ic[src*="gold.svg"]{opacity:.9;filter:invert(1) brightness(2)}
+#premios .pv .ano{font-family:"Bodoni Moda",Didot,serif;line-height:1}
+#premios .pv .g .ano{color:var(--rosa)}
+#premios .pv .prox .ano{font-style:italic;color:#ffffffcc}
+#premios .pv .nm{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#ffffffd6;font-weight:600}
+#premios .pv .vl{font-size:12px;color:#ffffff8c}
+#premios .pv .aw{display:flex;gap:10px;align-items:center}
+#premios .pv .aw>div{display:flex;flex-direction:column}
+#premios .pv .toque{font-size:11.5px;color:#ffffff70;margin:10px 0 0}
+#premios .pv-card{position:absolute;z-index:5;left:0;right:0;margin:auto;bottom:calc(100% - 40px);width:min(320px,100%);background:#fff;color:#0b1a44;border-radius:16px;padding:16px 16px 14px;box-shadow:0 18px 50px #0007;animation:pvc .22s ease both;box-sizing:border-box;text-align:left}
+#premios .pv-card .ano{font-size:24px;color:#0b1a44!important;font-style:normal}
+#premios .pv-card .nm{color:#0b1a44}#premios .pv-card .vl{color:#0b1a4499}
+#premios .pv-card .pv-ic{filter:none}
+#premios .pv-card .lst{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+#premios .pv-card .x{position:absolute;top:10px;right:12px;font-size:20px;line-height:1;color:#0b1a4488}
+@keyframes pvc{from{opacity:0;transform:translateY(6px)}}
+#premios .pv-1 .deg{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;align-items:end}
+#premios .pv-1 .d{display:flex;flex-direction:column;align-items:center;gap:6px}
+#premios .pv-1 .d .ano{font-size:17px}
+#premios .pv-1 .ics{display:flex;flex-direction:column;gap:3px;align-items:center}
+#premios .pv-1 .ics .pv-ic{width:20px;height:20px}
+#premios .pv-1 .bar{width:100%;height:var(--h);border-radius:5px 5px 0 0;background:linear-gradient(180deg,#5d7cc9,#24346a)}
+#premios .pv-1 .g .bar{background:linear-gradient(180deg,#b4507f,#3a1f4a)}
+#premios .pv-1 .prox .bar{background:none;border:1.5px dashed #ffffff66;border-bottom:0;box-sizing:border-box}
+#premios .pv-1 .nms{display:none}
+@media(min-width:700px){#premios .pv-1 .deg{gap:14px}#premios .pv-1 .d{align-items:flex-start}#premios .pv-1 .d .ano{font-size:26px}#premios .pv-1 .ics{display:none}#premios .pv-1 .nms{display:flex;flex-direction:column;gap:6px}#premios .pv-1 .bar{height:calc(var(--h)*.8)}}
