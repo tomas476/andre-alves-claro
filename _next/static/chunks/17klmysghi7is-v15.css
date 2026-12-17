@@ -150,3 +150,7 @@ html body .topo.topo--foto-pc .topo__foto{top:calc(var(--nav-total,80px) - 30px)
 }
 @media (max-width:1199px){#premios.prova .premio{padding:14px 14px 26px}}
 @media (min-width:1200px){#premios.prova .numero__rotulo{max-width:24ch}}
+/* v15d: fundo dos reels só em WebP (o AVIF deixava um véu quadrado à volta do recorte) */
+.redes:after{background-image:url(/andre-alves-claro/fotos/mao-telemovel-1200.webp)}
+.redes:after{background-image:url(/andre-alves-claro/fotos/mao-telemovel-1200.webp?v=limpo)}
+.redes:after{filter:none}
