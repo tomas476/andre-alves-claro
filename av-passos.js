@@ -8,7 +8,7 @@ function liga(f){if(f.dataset.avp)return;f.dataset.avp=1;f.classList.add('av-a')
   var nome=(t.closest('label')||{}).textContent||'';v.querySelector('.av-voltar__t').textContent=nome.trim()+' · mudar';
   setTimeout(function(){f.classList.remove('av-a');f.classList.add('av-b');var r=f.getBoundingClientRect();if(r.top<0)scrollBy({top:r.top-90,behavior:'smooth'})},220)});
 }
-function liga3(f){var cs=f.querySelectorAll(':scope>.form-corpo');var c=cs[2];if(!c||c.dataset.avp)return;var dois=c.querySelector(':scope>.form-corpo--2');if(!dois)return;c.dataset.avp=1;f.classList.add('c-a');
+function liga3(f){var cs=f.querySelectorAll(':scope>.form-corpo');var c=cs[2];if(!c||c.dataset.avp)return;var dois=c.querySelector(':scope>.form-corpo--2');if(!dois)return;c.dataset.avp=1;c.classList.add("av-c3");f.classList.add("c-a");
  var seg=document.createElement('button');seg.type='button';seg.className='av-continuar';seg.innerHTML='Continuar <span aria-hidden="true">→</span>';
  var v=document.createElement('button');v.type='button';v.className='av-voltar av-voltar--c';v.innerHTML='<span aria-hidden="true">←</span> <span class="av-voltar__t">Mudar nome ou telemóvel</span>';
  c.insertBefore(v,dois);dois.after(seg);
