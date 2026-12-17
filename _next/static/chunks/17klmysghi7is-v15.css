@@ -395,3 +395,11 @@ html[data-vista=lista] .casa__titulo{font-size:clamp(1.05rem,2vw,1.5rem);line-he
 /* v16g: as ondas coloridas só entram depois do azul acabar, a aparecer devagar */
 .avaliar .ondas{-webkit-mask-image:linear-gradient(#0000 0,#0000 44%,#0006 62%,#000 80%,#000 88%,#0000 100%)!important;mask-image:linear-gradient(#0000 0,#0000 44%,#0006 62%,#000 80%,#000 88%,#0000 100%)!important}
 .avaliar__faixa:before{-webkit-mask-image:linear-gradient(#000 0,#000 30%,#0000 50%)!important;mask-image:linear-gradient(#000 0,#000 30%,#0000 50%)!important}
+/* v16j: Simuladores (computador): portátil à esquerda, título à direita */
+@media (min-width:900px){
+html body .topo.topo--foto-pc .topo__grelha{grid-template-columns:minmax(0,1fr) minmax(0,600px)}
+html body .topo.topo--foto-pc .topo__texto{grid-column:2;grid-row:1}
+html body .topo.topo--foto-pc .topo__foto{left:0;right:auto}
+html body .topo.topo--foto-pc .topo__foto picture{justify-content:flex-start}
+html body .topo.topo--foto-pc .topo__foto img{object-position:left bottom;-webkit-mask-image:linear-gradient(to bottom,#0000 0,#000 30%),linear-gradient(to left,#0000 0,#000 22%);mask-image:linear-gradient(to bottom,#0000 0,#000 30%),linear-gradient(to left,#0000 0,#000 22%);-webkit-mask-composite:source-in;mask-composite:intersect}
+}
