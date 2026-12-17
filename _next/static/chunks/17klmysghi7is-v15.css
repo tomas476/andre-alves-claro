@@ -436,12 +436,6 @@ html body .topo.topo--foto-pc .topo__foto{width:min(56vw,960px)}
 @keyframes avEntra{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
 /* v16o: passo 3 também em duas páginas (nome e telemóvel; depois a visita) */
 .form-av>.form-corpo>.av-continuar,.form-av>.form-corpo>.av-voltar--c{display:none}
-.form-av.c-a>.av-c3:not([hidden])>.av-continuar{display:inline-flex}
-.form-av.c-a>.av-c3:not([hidden])>:is(fieldset,details,div:not(.form-corpo--2)){display:none}
-.form-av.c-a:has(>.av-c3:not([hidden])>.av-continuar) .form-acoes>button:not(:first-child){display:none}
-.form-av.c-b>.av-c3:not([hidden])>.form-corpo--2{display:none}
-.form-av.c-b>.av-c3:not([hidden])>.av-voltar--c{display:inline-flex}
-.form-av.c-b>.av-c3:not([hidden]){animation:avEntra .35s ease both}
 .av-continuar{justify-self:stretch;justify-content:center;align-items:center;gap:10px;border:0;border-radius:999px;padding:16px 22px;background:var(--vermelho,#dc1c2e);color:#fff;font:600 1rem/1 inherit;cursor:pointer;box-shadow:0 14px 30px -14px #dc1c2e99}
 .campo.av-falta input{border-color:#dc1c2e!important}
 
@@ -451,3 +445,19 @@ html body .topo.topo--foto-pc .topo__foto{width:min(56vw,960px)}
 .palavra[data-t] .palavra__sai{--o:clamp(0,(var(--t) - .28)/.18,1)}
 .palavra[data-t] .palavra__entra .mg-l{--e:clamp(0,(var(--t) - .42 - var(--i)*.07)/.2,1)}
 .palavra[data-t] .palavra__traco{clip-path:inset(-50% calc((1 - clamp(0,(var(--t) - .72)/.28,1))*100%) -50% 0)}
+
+/* v16q: passo 3 em duas páginas, primeiro a visita, o nome e o telemóvel no fim; o cartão mantém a altura original */
+.form-av{display:flex;flex-direction:column}
+.form-av>.form-av__garantia{margin-top:16px}
+.form-av.c-a>.av-c3:not([hidden])>.form-corpo--2,.form-av.c-a>.av-c3:not([hidden])>div:not(.form-corpo--2):not(:has(fieldset)){display:none}
+.form-av.c-a>.av-c3:not([hidden])>.av-continuar{display:inline-flex}
+.form-av.c-a:has(>.av-c3:not([hidden])) .form-acoes>button:not(:first-child){display:none}
+.form-av.c-b>.av-c3:not([hidden])>:is(fieldset,details){display:none}
+.form-av.c-b>.av-c3:not([hidden])>.av-voltar--c{display:inline-flex}
+.form-av.c-b>.av-c3:not([hidden])>.av-continuar{display:none}
+.form-av.c-b>.av-c3:not([hidden]){animation:avEntra .35s ease both}
+.form-av>.form-corpo:not([hidden]){flex:1 1 auto;align-content:center}
+.form-av>.form-acoes{margin-top:22px}
+.form-av.av-a>.form-corpo:not([hidden])>fieldset.grupo:first-child .chip>span{min-height:clamp(96px,9vw,132px);font-size:1.05rem}
+.form-av.av-a>.form-corpo:not([hidden])>fieldset.grupo:first-child .chip svg{width:30px;height:30px}
+@media(max-width:699px){.form-av.av-a>.form-corpo:not([hidden])>fieldset.grupo:first-child .chip>span{flex-direction:column;justify-content:center;gap:8px;min-height:104px}}
