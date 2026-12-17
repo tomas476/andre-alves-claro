@@ -163,3 +163,29 @@ html body .provas .provas__foto picture{display:none}
 html body .provas .provas__foto:after{content:"";position:absolute;left:50%;top:50%;height:min(62%,360px);aspect-ratio:1382/2834;transform:translate(-50%,-50%);background:linear-gradient(170deg,#1a3f8f 0,#0a1f4d 55%,#0b1530 100%);-webkit-mask:url(/andre-alves-claro/premios/golden.svg) center/contain no-repeat;mask:url(/andre-alves-claro/premios/golden.svg) center/contain no-repeat;filter:drop-shadow(0 18px 24px #0b153026)}
 html body .provas .provas__foto:before{width:min(92%,360px);height:auto;aspect-ratio:1;top:50%;bottom:auto;transform:translate(-50%,-50%);border-radius:50%;border:1px solid #003da52e;background:radial-gradient(closest-side,#ffffffe6,#ffffff00 100%),radial-gradient(40% 36% at 70% 30%,#dc1c2e17,#dc1c2e00 70%)}
 @media (max-width:899px){html body .provas .provas__foto{height:300px}}
+/* v15g: lema VENDIDO dentro da secção «Quanto vale a sua casa?» (computador): lema à esquerda, pergunta à direita, formulário por baixo */
+@media (min-width:1100px){
+#cena-vender{--H:clamp(380px,29vw,470px);height:var(--H);margin-bottom:calc(-1*var(--H));padding:clamp(48px,4.4vw,72px) 0 0;background:transparent;z-index:2}
+#cena-vender .cena__grelha{grid-template-columns:minmax(0,54%);grid-template-rows:auto auto auto auto;row-gap:0}
+#cena-vender .cena__cta{grid-column:1;margin-top:clamp(22px,2.4vw,36px)}
+#cena-vender .cena__luz{display:none}
+#cena-vender+#avaliar .avaliar__faixa{padding-top:0}
+#cena-vender+#avaliar .avaliar__cabeca{min-height:var(--H,420px);--H:clamp(380px,29vw,470px);box-sizing:border-box;padding-left:calc(56% + clamp(24px,3vw,56px));grid-template-columns:auto 1fr;align-content:center;align-items:center;padding-top:clamp(20px,2vw,40px);padding-bottom:110px}
+#cena-vender+#avaliar .avaliar__cabeca h2{font-size:clamp(2rem,1.2rem + 1.6vw,3rem);line-height:1.05}
+#cena-vender+#avaliar .avaliar__cabeca .selo{width:clamp(84px,7vw,120px);height:auto}
+#cena-vender+#avaliar .avaliar__cabeca:before{content:"";position:absolute;left:calc(56% - 1px);top:clamp(70px,7vw,110px);height:calc(var(--H) - 230px);width:1px;background:linear-gradient(#fff0,#ffffff33 30% 70%,#fff0)}
+#cena-vender+#avaliar .avaliar__cabeca{position:relative}
+}
+@media (min-width:1100px){
+#cena-vender{--H:clamp(340px,24vw,420px)}
+#cena-vender+#avaliar .avaliar__cabeca{--H:clamp(340px,24vw,420px);grid-template-columns:1fr;padding-bottom:56px;padding-top:clamp(40px,3.6vw,64px)}
+#cena-vender+#avaliar .avaliar__cabeca .selo{display:none}
+#cena-vender+#avaliar .avaliar__cabeca h2{max-width:none;white-space:nowrap}
+#cena-vender+#avaliar .avaliar__cabeca .lead{max-width:34ch}
+#cena-vender+#avaliar .avaliar__cabeca:before{top:clamp(60px,5vw,90px);height:calc(var(--H) - 150px)}
+}
+@media (min-width:1100px){
+#cena-vender+#avaliar .avaliar__cabeca{padding-left:var(--margem);grid-template-columns:56% minmax(0,1fr);column-gap:0}
+#cena-vender+#avaliar .avaliar__cabeca>*:not(.selo){grid-column:2;padding-left:clamp(28px,3.4vw,64px)}
+#cena-vender+#avaliar .avaliar__cabeca h2{white-space:normal;text-wrap:balance}
+}
