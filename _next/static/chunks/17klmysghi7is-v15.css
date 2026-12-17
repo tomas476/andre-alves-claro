@@ -426,3 +426,21 @@ html body .topo.topo--foto-pc .topo__foto{width:min(56vw,960px)}
 #cena-vender+#avaliar .avaliar__cabeca{padding-top:8px}
 }
 @media (max-width:1099px){#cena-vender+#avaliar .avaliar__cabeca>.selo{display:none}#cena-vender+#avaliar .avaliar__cabeca{grid-template-columns:1fr!important;padding-top:18px}}
+/* v16n: formulário, o passo 1 dividido em duas páginas (no máximo duas perguntas por página) */
+.form-av.av-a>.form-corpo .form-corpo--2,.form-av.av-a>.form-corpo>.av-voltar{display:none}
+.form-av.av-a:has(>.form-corpo:not([hidden]) .form-corpo--2) .form-acoes{display:none}
+.form-av.av-b>.form-corpo>fieldset.grupo:first-child{display:none}
+.av-voltar{justify-self:start;display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--linha);background:var(--papel);color:var(--azul);border-radius:999px;padding:9px 16px;font:500 .92rem/1 inherit;cursor:pointer}
+.form-av.av-b>.form-corpo:not([hidden]){animation:avEntra .35s ease both}
+.form-av.av-a>.form-corpo:not([hidden])>fieldset.grupo:first-child{animation:avEntra .35s ease both}
+@keyframes avEntra{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+/* v16o: passo 3 também em duas páginas (nome e telemóvel; depois a visita) */
+.form-av>.form-corpo>.av-continuar,.form-av>.form-corpo>.av-voltar--c{display:none}
+.form-av.c-a>.form-corpo:not([hidden])>.av-continuar{display:inline-flex}
+.form-av.c-a>.form-corpo:not([hidden])>:is(fieldset,details,div:not(.form-corpo--2)){display:none}
+.form-av.c-a:has(>.form-corpo:not([hidden])>.av-continuar) .form-acoes>button:not(:first-child){display:none}
+.form-av.c-b>.form-corpo:not([hidden])>.form-corpo--2{display:none}
+.form-av.c-b>.form-corpo:not([hidden])>.av-voltar--c{display:inline-flex}
+.form-av.c-b>.form-corpo:not([hidden]){animation:avEntra .35s ease both}
+.av-continuar{justify-self:stretch;justify-content:center;align-items:center;gap:10px;border:0;border-radius:999px;padding:16px 22px;background:var(--vermelho,#dc1c2e);color:#fff;font:600 1rem/1 inherit;cursor:pointer;box-shadow:0 14px 30px -14px #dc1c2e99}
+.campo.av-falta input{border-color:#dc1c2e!important}
