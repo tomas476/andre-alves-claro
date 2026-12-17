@@ -286,3 +286,95 @@ html body .provas .provas__foto:before{width:200px}
 html body .provas .provas__foto:after{height:80%}
 html body .provas .provas__grelha{margin-top:clamp(64px,5.4vw,88px)}
 }
+/* ===== v16 (17/12): ronda do telemóvel ===== */
+/* Reels: a mão com o telemóvel entra pela direita, ao lado do texto */
+@media (max-width:899px){
+.redes:after{content:"";display:block!important;position:absolute;z-index:-1;pointer-events:none;background:url(/andre-alves-claro/fotos/mao-telemovel-720.webp) right bottom/contain no-repeat;width:76vw;aspect-ratio:1329/1471;right:-14vw;top:196px;bottom:auto;opacity:1;filter:none;-webkit-mask-image:linear-gradient(to left,#000 45%,#0000 90%);mask-image:linear-gradient(to left,#000 45%,#0000 90%)}
+.redes__lead{max-width:58%}
+}
+/* Passo a passo (home): números com mais presença */
+@media (max-width:899px){
+html body #premios.prova .numeros{display:grid;grid-template-columns:1fr 1fr;border:0;margin-top:22px}
+html body #premios.prova .numero,html body #premios.prova .numero:first-child,html body #premios.prova .numero:nth-child(2),html body #premios.prova .numero:nth-child(3){display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:22px 0;border:0;border-top:1px solid #ffffff1f}
+html body #premios.prova .numero:first-child{grid-column:1/-1;padding-top:26px}
+html body #premios.prova .numero:nth-child(3){border-left:1px solid #ffffff1f;padding-left:20px}
+html body #premios.prova .numero__valor{font-size:2.9rem;line-height:.95;color:#fff}
+html body #premios.prova .numero:first-child .numero__valor{font-size:clamp(2.8rem,13vw,3.6rem);background:linear-gradient(100deg,#fff 0,#a9c6ff 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+html body #premios.prova .numero:first-child .numero__valor small{color:#a9c6ff;-webkit-text-fill-color:#a9c6ff}
+html body #premios.prova .numero__rotulo{font-size:.84rem;color:#ffffffb8;max-width:24ch}
+html body #premios.prova .premios__cabeca .t2{font-size:2.1rem;line-height:1.05}
+html body #premios.prova .premios__escada{margin-top:10px}
+}
+/* Como trabalho (Vender): lista editorial numa coluna */
+@media (max-width:799px){
+.metodo .metodo__lista{grid-template-columns:1fr;gap:0;margin-top:22px}
+.metodo .metodo__lista li{display:grid;grid-template-columns:58px 1fr;grid-template-areas:"n t" "n p";column-gap:12px;row-gap:6px;padding:20px 0;border-top:1px solid var(--linha)}
+.metodo .metodo__lista li:last-child{border-bottom:1px solid var(--linha)}
+.metodo .metodo__n{grid-area:n;font-size:2.4rem;line-height:.9}
+.metodo .metodo__t{grid-area:t;font-size:1.3rem}
+.metodo .metodo__lista p{grid-area:p;font-size:.95rem}
+}
+/* Os números que publiquei (Vender, telemóvel): painel azul */
+@media (max-width:899px){
+.vender-prova .numeros--claro{background:linear-gradient(160deg,#14306e,var(--noite) 70%);border-radius:24px;padding:6px 22px;border:0;box-shadow:0 30px 60px -34px #0b153080,inset 0 1px #ffffff1f}
+.vender-prova .numeros--claro li{border-bottom:1px solid #ffffff1a;padding:22px 0}
+.vender-prova .numeros--claro li:last-child{border-bottom:0}
+.vender-prova .numeros--claro strong{color:#fff}
+.vender-prova .numeros--claro li:first-child strong{background:linear-gradient(100deg,#fff,#a9c6ff 75%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.vender-prova .numeros--claro li:not(:first-child) strong{font-size:2.8rem}
+.vender-prova .numeros--claro small{color:#ff9aa5}
+.vender-prova .numeros--claro li>span{color:#ffffffc7}
+}
+/* Simuladores (topo, telemóvel): o portátil vai para trás do texto, a fundir-se no azul */
+@media (max-width:899px){
+html body .topo.topo--foto-pc{position:relative;overflow:clip;padding-bottom:200px}
+html body .topo.topo--foto-pc .topo__texto{position:relative;z-index:1}
+html body .topo.topo--foto-pc .topo__foto{position:absolute;z-index:0;right:-18vw;bottom:0;width:100vw;height:430px;margin:0;opacity:.9}
+html body .topo.topo--foto-pc .topo__foto picture{display:block;height:100%}
+html body .topo.topo--foto-pc .topo__foto img{width:100%;height:100%;object-fit:cover;object-position:60% 40%;-webkit-mask-image:radial-gradient(75% 70% at 66% 62%,#000 38%,#0000 78%);mask-image:radial-gradient(75% 70% at 66% 62%,#000 38%,#0000 78%);filter:none}
+html body .topo.topo--foto-pc:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,var(--noite) 32%,#0a1f4d99 58%,#0a1f4d00 80%),linear-gradient(90deg,#0a1f4dcc 0,#0a1f4d00 55%)}
+}
+/* Simuladores: sem cartões, lista editorial */
+.sim-cartoes li>a{background:none!important;box-shadow:none!important;border-radius:0!important;border-top:1px solid var(--linha);padding:26px 0 24px!important}
+.sim-cartoes li:last-child>a{border-bottom:1px solid var(--linha)}
+.sim-cartoes li>a:hover{transform:none}
+@media (max-width:899px){
+.sim-cartoes{gap:0!important}
+.sim-cartoes li>a{display:grid!important;grid-template-columns:56px 1fr;grid-template-areas:"n t" "n d" "n l";column-gap:12px;row-gap:6px}
+.sim-cartoes__n{grid-area:n;font-size:2.4rem!important;line-height:.9}
+.sim-cartoes li>a>strong{grid-area:t;font-size:1.45rem!important}
+.sim-cartoes li>a>span:not(.sim-cartoes__n):not(.link){grid-area:d}
+.sim-cartoes li>a>.link{grid-area:l;justify-self:start;margin-top:6px}
+}
+@media (min-width:900px){.sim-cartoes li>a{border-top:2px solid var(--azul)}.sim-cartoes li:last-child>a{border-bottom:0}}
+/* Sobre mim (topo, telemóvel): título por cima, André grande no arco, botões alinhados */
+@media (max-width:899px){
+.sobre-topo{grid-template-columns:1fr!important;grid-template-areas:"mig" "tit" "lead" "foto" "acoes"!important;text-align:left}
+.sobre-topo .t1{font-size:clamp(2.5rem,11.5vw,3rem)!important;line-height:1.02}
+.sobre-topo .sobre-topo__foto{grid-area:foto;width:min(84%,330px)!important;margin:22px auto 0!important;justify-self:center}
+.sobre-topo .sobre-topo__foto picture{width:100%!important}
+.sobre-topo .sobre-topo__foto figcaption.sobre-topo__selo{inset:auto auto 34px -14px!important;max-width:190px!important}
+.sobre-topo .topo__acoes{display:grid!important;grid-template-columns:1fr;gap:10px;margin-top:22px!important}
+.sobre-topo .topo__acoes .btn{width:100%;justify-content:center}
+}
+/* v16b: troféu = ícone Golden Club RE/MAX retraçado limpo; Sobre: prémios logo a seguir ao topo, depois «Da terra para a terra» */
+html body .provas .provas__foto:after{-webkit-mask-image:url(/andre-alves-claro/premios/golden-limpo.svg);mask-image:url(/andre-alves-claro/premios/golden-limpo.svg);aspect-ratio:1951/4000}
+#conteudo:has(>.sobre-topo)>.provas{order:2}
+#conteudo:has(>.sobre-topo)>.comunidade{order:3}
+@media (max-width:899px){.sobre-topo .sobre-topo__foto figcaption.sobre-topo__selo{inset:auto auto 30px 8px!important}}
+/* v16c: Imóveis, botão para trocar a vista (fotos grandes / lista) */
+.carteira__filtros{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.carteira__filtros .carteira__pilulas{flex:1 1 0;min-width:0}
+.vista{display:inline-flex;gap:2px;padding:4px;border-radius:999px;background:#fff;border:1.5px solid var(--linha);flex:none}
+.vista button{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:9px 14px;border-radius:999px;font:500 .9rem/1 var(--f-corpo,inherit),sans-serif;color:var(--tinta-2);cursor:pointer;transition:background .25s,color .25s}
+.vista svg{width:16px;height:16px;fill:currentColor}
+.vista button[aria-pressed=true]{background:var(--azul);color:#fff}
+@media (max-width:899px){.carteira__filtros{flex-direction:column;align-items:stretch}.vista{align-self:flex-end}.vista button span{display:none}.vista button{padding:9px 12px}}
+html[data-vista=lista] .carteira__lista{grid-template-columns:1fr!important;gap:0!important}
+html[data-vista=lista] .casa{display:grid;grid-template-columns:clamp(128px,34vw,320px) 1fr;gap:clamp(14px,2.4vw,34px);align-items:center;padding:16px 0;border-top:1px solid var(--linha)}
+html[data-vista=lista] .casa:last-child{border-bottom:1px solid var(--linha)}
+html[data-vista=lista] .casa__foto{border-radius:14px;overflow:hidden}
+html[data-vista=lista] .casa__corpo{padding:0;gap:6px}
+html[data-vista=lista] .casa__titulo{font-size:clamp(1.05rem,2vw,1.5rem);line-height:1.15}
+@media (max-width:899px){html[data-vista=lista] .casa__seta,html[data-vista=lista] .casa__conta{display:none}html[data-vista=lista] .casa__tipo{font-size:.68rem;padding:4px 8px;top:8px;left:8px}html[data-vista=lista] .casa__foto img{aspect-ratio:1/1;object-fit:cover}html[data-vista=lista] .casa__titulo{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}}
+@media (max-width:899px){.carteira__filtros .carteira__pilulas{flex:none;width:100%}.vista{margin-top:-2px}}

@@ -1,0 +1,7 @@
+(function(){var K='aa-vista',d=document.documentElement;d.dataset.vista=localStorage.getItem(K)||'grelha';
+function ic(t){return t=='grelha'?'<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="7" height="7" rx="1.5"/><rect x="11" y="2" width="7" height="7" rx="1.5"/><rect x="2" y="11" width="7" height="7" rx="1.5"/><rect x="11" y="11" width="7" height="7" rx="1.5"/></svg>':'<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="5" height="4" rx="1"/><rect x="9" y="4" width="9" height="2" rx="1"/><rect x="2" y="13" width="5" height="4" rx="1"/><rect x="9" y="14" width="9" height="2" rx="1"/></svg>'}
+function monta(){var f=document.querySelector('.carteira__filtros');if(!f){return setTimeout(monta,300)}if(document.querySelector('.vista'))return;
+var g=document.createElement('div');g.className='vista';g.setAttribute('role','group');g.setAttribute('aria-label','Tipo de vista');
+[['grelha','Fotos grandes'],['lista','Em lista']].forEach(function(o){var b=document.createElement('button');b.type='button';b.dataset.v=o[0];b.innerHTML=ic(o[0])+'<span>'+(o[0]=='grelha'?'Fotos':'Lista')+'</span>';b.setAttribute('aria-label',o[1]);b.setAttribute('aria-pressed',d.dataset.vista==o[0]);b.onclick=function(){d.dataset.vista=o[0];localStorage.setItem(K,o[0]);g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.v==o[0])})};g.appendChild(b)});
+f.appendChild(g)}
+if(document.readyState=='complete')setTimeout(monta,400);else addEventListener('load',function(){setTimeout(monta,400)})})();
