@@ -259,3 +259,30 @@ html body .vender-prova .prova__foto img{aspect-ratio:1368/1760;object-fit:conta
 @media (max-width:899px){html body .vender-prova .prova__foto img{aspect-ratio:1368/1500;object-position:50% 0}.vender-prova .prova__foto{max-width:420px;margin-inline:auto}}
 /* v15n: simuladores, limite esquerdo do portátil mais visível (degradê mais curto) */
 @media (min-width:900px){html body .topo.topo--foto-pc .topo__foto img{-webkit-mask-image:linear-gradient(to bottom,#0000 0,#000 30%),linear-gradient(to right,#0000 0,#000 13%);mask-image:linear-gradient(to bottom,#0000 0,#000 30%),linear-gradient(to right,#0000 0,#000 13%);-webkit-mask-composite:source-in;mask-composite:intersect}}
+/* v15o: Sobre, prémios reorganizados (troféu novo desenhado em vetor; anos numa linha; primeiros lugares em duas colunas) */
+html body .provas .provas__foto:after{-webkit-mask:url(/andre-alves-claro/premios/trofeu.svg) center/contain no-repeat;mask:url(/andre-alves-claro/premios/trofeu.svg) center/contain no-repeat;aspect-ratio:2/3;background:linear-gradient(165deg,#1f4aa8 0,#0a1f4d 60%,#0b1530 100%)}
+@media (min-width:1100px){
+html body .provas>.contentor{padding-left:var(--margem);padding-bottom:clamp(80px,7vw,112px);position:relative}
+html body .provas .t2,html body .provas .provas__lead{max-width:calc(100% - 300px)}
+html body .provas .provas__grelha{grid-template-columns:1fr;gap:clamp(48px,4.4vw,72px);margin-top:clamp(40px,3.6vw,56px)}
+html body .provas .provas__foto{position:absolute;left:auto;right:var(--margem);top:-18px;bottom:auto;width:240px;height:260px;margin:0}
+html body .provas .provas__foto:before{width:240px}
+html body .provas .provas__foto:after{height:78%}
+html body .provas .premios__lista{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--noite);border-bottom:1px solid #0b15301c}
+html body .provas .premios__lista li,html body .provas .premios__lista li:first-child{display:flex;flex-direction:column;gap:12px;padding:26px 22px 28px;border:0;border-left:1px solid #0b15301c;font-size:.92rem;line-height:1.4}
+html body .provas .premios__lista li:first-child{border-left:0;padding-left:0}
+html body .provas .premios__lista .premios__ano{font-size:clamp(2.2rem,1.4rem + 1.4vw,3rem)}
+html body .provas .provas__grelha>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:clamp(32px,4vw,72px);align-items:start}
+html body .provas .provas__sub{font-size:clamp(1.5rem,1.1rem + .8vw,2rem);line-height:1.15;border:0;padding:0}
+html body .provas .certificados__lista{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(28px,3vw,48px);border-top:1px solid var(--noite)}
+html body .provas .certificados__lista li{padding:16px 0 16px 24px}
+html body .provas .certificados__lista li:before{top:25px}
+}
+@media (min-width:900px) and (max-width:1099px){html body .provas .provas__foto:after{height:70%}}
+@media (max-width:899px){html body .provas .provas__foto{height:220px}html body .provas .provas__foto:after{height:80%}html body .provas .provas__foto:before{width:200px}}
+@media (min-width:1100px){
+html body .provas .provas__foto{top:-46px;width:200px;height:200px}
+html body .provas .provas__foto:before{width:200px}
+html body .provas .provas__foto:after{height:80%}
+html body .provas .provas__grelha{margin-top:clamp(64px,5.4vw,88px)}
+}
