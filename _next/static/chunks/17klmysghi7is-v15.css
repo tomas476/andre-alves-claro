@@ -189,3 +189,16 @@ html body .provas .provas__foto:before{width:min(92%,360px);height:auto;aspect-r
 #cena-vender+#avaliar .avaliar__cabeca>*:not(.selo){grid-column:2;padding-left:clamp(28px,3.4vw,64px)}
 #cena-vender+#avaliar .avaliar__cabeca h2{white-space:normal;text-wrap:balance}
 }
+/* v15h: separação entre os prémios e o bloco VENDIDO + avaliação: folha de cantos redondos com outro tom, a subir sobre a secção de cima */
+#cena-vender{--raio:clamp(26px,3.2vw,44px);margin-top:calc(-1*var(--raio));border-radius:var(--raio) var(--raio) 0 0;z-index:3;box-shadow:inset 0 1px #ffffff26,0 -24px 50px -20px #00000080;background:linear-gradient(#14306e,var(--noite) 260px)}
+@media (min-width:1100px){
+#cena-vender{background:transparent;box-shadow:none}
+#cena-vender+#avaliar{z-index:3;background:linear-gradient(#0000 0 120px,var(--papel) 120px)}
+#cena-vender+#avaliar .avaliar__faixa{border-radius:var(--raio,40px) var(--raio,40px) 0 0;--raio:clamp(26px,3.2vw,44px);box-shadow:inset 0 1px #ffffff26,0 -24px 50px -20px #00000080;overflow:clip}
+#cena-vender+#avaliar .avaliar__faixa{background:linear-gradient(to bottom,#14306e 0,var(--noite) 280px,var(--noite) calc(100% - 150px),color-mix(in oklab,var(--noite) 55%,var(--papel)) calc(100% - 70px),var(--papel))}
+#cena-vender+#avaliar:has(.ondas[data-ligado]) .avaliar__faixa{background:linear-gradient(to bottom,#14306e 0,var(--noite) 280px,var(--noite) calc(100% - 150px),color-mix(in oklab,var(--noite) 50%,transparent) calc(100% - 70px),transparent)}
+#cena-vender{z-index:4}
+}
+/* v15i: sem o botão «Quero vender a minha casa»: o formulário está logo por baixo */
+#cena-vender .cena__cta{display:none}
+@media (min-width:1100px){#cena-vender,#cena-vender+#avaliar .avaliar__cabeca{--H:clamp(290px,20vw,360px)}}
