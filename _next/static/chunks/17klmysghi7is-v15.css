@@ -525,3 +525,17 @@ html body .topo.topo--foto-pc .topo__foto{width:min(56vw,960px)}
 #premios .pv-1 .prox .bar{background:none;border:1.5px dashed #ffffff66;border-bottom:0;box-sizing:border-box}
 #premios .pv-1 .nms{display:none}
 @media(min-width:700px){#premios .pv-1 .deg{gap:14px}#premios .pv-1 .d{align-items:flex-start}#premios .pv-1 .d .ano{font-size:26px}#premios .pv-1 .ics{display:none}#premios .pv-1 .nms{display:flex;flex-direction:column;gap:6px}#premios .pv-1 .bar{height:calc(var(--h)*.8)}}
+
+/* v17 (21/12/2026): 6 acertos de UI do loop do Miranda (PDF Alteracoes-UI-Andre-Alves-2026-12-21) */
+.metodo__t{text-wrap:balance}
+@media (max-width:899px){.capa__provas{left:16px;right:16px}}
+.faixa-cta__acoes>.btn{flex:1 1 100%}
+@media (min-width:600px){.faixa-cta__acoes>.btn{flex:1 1 0}}
+@media (min-width:900px){.faixa-cta__acoes>.btn{flex:0 1 auto}}
+.ficha__acoes{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.casas-cta__acoes .btn{flex:1 1 100%}
+@media (min-width:560px){.casas-cta__acoes .btn{flex:1 1 0}}
+@media (min-width:900px){.casas-cta__acoes .btn{flex:0 1 auto}}
+.topo__acoes>.btn{flex:1 1 100%}
+@media (min-width:600px){.topo__acoes>.btn{flex:1 1 0}}
+@media (min-width:900px){.topo__acoes>.btn{flex:0 1 auto}}
