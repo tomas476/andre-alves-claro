@@ -35,7 +35,7 @@
      Arrasta-se com o dedo; ao tocar param e retomam 2,5 s depois. No computador as 4 já cabem lado a lado. */
   function filaMonta(ul){
     var st=document.createElement('style');
-    st.textContent='.v19-rev__copia{display:none!important}@media(max-width:1099px){.v19-rev{overflow-x:clip}.v19-rev .v19-rev__g{display:flex;gap:14px;margin-inline:calc(50% - 50vw);padding-inline:var(--rev-m,20px);overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}'
+    st.textContent='.v19-rev__copia{display:none!important}@media(min-width:1100px){.v19-rev>.contentor{max-width:none;width:auto;margin-inline:0;padding-inline:clamp(28px,2.8vw,64px)}.v19-rev .v19-rev__g{gap:clamp(18px,1.5vw,28px)}.v19-rev .v19-rev__c{padding:clamp(30px,2.6vw,48px);border-radius:24px;gap:36px;min-height:clamp(280px,22vw,400px)}.v19-rev .v19-rev__c blockquote p{font-size:clamp(1.4rem,.7rem + 1.05vw,2rem);line-height:1.34;text-wrap:pretty}.v19-rev .v19-rev__q{padding-top:22px}.v19-rev .v19-rev__q b{font-size:1.08rem}.v19-rev .v19-rev__q span{font-size:.74rem}}@media(max-width:1099px){.v19-rev{overflow-x:clip}.v19-rev .v19-rev__g{display:flex;gap:14px;margin-inline:calc(50% - 50vw);padding-inline:var(--rev-m,20px);overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}'
       +'.v19-rev .v19-rev__g::-webkit-scrollbar{display:none}.v19-rev .v19-rev__c{flex:0 0 min(78vw,330px)}.v19-rev .v19-rev__copia{display:flex!important}}';
     document.head.appendChild(st);
     var n=ul.children.length,i,c;
