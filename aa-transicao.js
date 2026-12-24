@@ -14,7 +14,7 @@
   if (!bloco) A.f = 2
   A.j = 1
 
-  var DES = 440, MAX = 3500, ASSENTA = 200, SAIDA = 140, FIM = 180, DESISTE = 5000
+  var DES = 1560, MAX = 3500, ASSENTA = 200, SAIDA = 140, FIM = 180, ABRE = 720, DESISTE = 5000
   var reduz = !!(w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches)
   var poupa = !!(navigator.connection && navigator.connection.saveData)
   var IO = w.IntersectionObserver
@@ -196,15 +196,21 @@
     varre()
     return imagens() && cartazes()
   }
-  /* Só a primeira visita desenha o monograma na página nova. Entre páginas o desenho corre na página de onde se sai,
-     que está parada: na página nova, que ainda se está a montar, o monograma nasce inteiro e nada mexe até abrir.
-     O desenho corre no compositor e pode arrancar depois da primeira pintura: pergunta-se à animação, não ao relógio. */
+  /* Quem entra no site ou recarrega a página vê o logótipo construir-se: os quatro traços, a barra e o nome, letra a
+     letra (A.n, decidido no bloco do head). Entre páginas o desenho corre na página de onde se sai, que está parada:
+     na página nova, que ainda se está a montar, o monograma nasce inteiro e nada mexe até abrir.
+     O desenho corre no compositor e pode arrancar depois da primeira pintura: pergunta-se às animações, não ao
+     relógio. A animação da própria cortina (a rede de segurança dos 6 s) não conta. */
   function desenhado(agora) {
     if (!A.n || reduz) return true
     if (tDes) return agora - tDes >= 40
-    var s = A.c.firstChild, l = s.getAnimations ? s.getAnimations({ subtree: true }) : []
-    for (var n = 0; n < l.length; n++) if (l[n].playState !== 'finished') return false
-    if (!l.length && agora - A.p < DES + 60) return false
+    var l = A.c.getAnimations ? A.c.getAnimations({ subtree: true }) : [], ha = 0, n
+    for (n = 0; n < l.length; n++) {
+      if (!l[n].effect || l[n].effect.target === A.c) continue
+      ha = 1
+      if (l[n].playState !== 'finished') return false
+    }
+    if (!ha && agora - A.p < DES + 60) return false
     tDes = agora
     return false
   }
@@ -252,8 +258,9 @@
     try { e = d.getElementById(decodeURIComponent(location.hash.slice(1))) } catch (x) {}
     if (e) e.scrollIntoView({ behavior: 'instant', block: 'start' })
   }
-  /* Abrir é uma só animação de opacidade na cortina inteira: corre no compositor e não depende do que a página
-     ainda está a fazer. As fotos de baixo só começam a carregar depois (fim), para não disputarem estes 180 ms. */
+  /* Abrir corre no compositor e não depende do que a página ainda está a fazer. Depois da entrada, o logótipo
+     sai e o papel sobe como uma folha (classe a, 720 ms). Entre páginas é uma só animação de opacidade de 180 ms.
+     As fotos de baixo só começam a carregar depois (fim), para não disputarem estes instantes. */
   function destapa(seco) {
     if (A.f) return
     ancora()
@@ -265,7 +272,10 @@
     porVer.clear()
     ecra.clear()
     var c = A.c, vivo = !seco && c.isConnected && c.animate
-    if (vivo) {
+    if (vivo && A.n && !reduz) {
+      c.classList.add('s', 'a')
+      rede(fim, ABRE + 30)
+    } else if (vivo) {
       c.classList.add('s')
       anima(c, [{ opacity: 1 }, { opacity: 0 }], reduz ? 140 : FIM, 'cubic-bezier(.4,0,.2,1)').onfinish = fim
       rede(fim, FIM + 400)
