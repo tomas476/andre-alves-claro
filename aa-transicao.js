@@ -1,7 +1,8 @@
 /* Cortina de carregamento e transição entre páginas com o monograma AA (24/12/2026), pedido do Fábio.
    Precisa do bloco docs/transicao-head.html no <head> de cada página: é esse bloco que tapa a página antes da
    primeira pintura. Este ficheiro destapa quando a página está pronta, faz entrar a cortina ao tocar num link
-   interno e trata das fotos: carregam 2 ecrãs à frente e nunca aparecem como caixa vazia. */
+   interno, deixa as páginas do menu prontas na cache e trata das fotos: carregam 2 ecrãs à frente e nunca
+   aparecem como caixa vazia. */
 (function (w, d) {
   'use strict'
   if (w.aaTjs) return
@@ -13,7 +14,7 @@
   if (!bloco) A.f = 2
   A.j = 1
 
-  var DES = 550, MAX = 3500, ASSENTA = 200, SAIDA = 200, FIM = 200, DESISTE = 5000
+  var DES = 440, MAX = 3500, ASSENTA = 200, SAIDA = 140, FIM = 180, DESISTE = 5000
   var reduz = !!(w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches)
   var poupa = !!(navigator.connection && navigator.connection.saveData)
   var IO = w.IntersectionObserver
@@ -50,6 +51,7 @@
   function carregou(e) {
     var i = e.currentTarget
     i.classList.remove('aa-f0')
+    if (!destapado) { if (ecra.has(i)) descodifica(i); ja() }
     if (destapado && !reduz && i.animate && perto(i)) i.animate([{ opacity: 0 }, { opacity: getComputedStyle(i).opacity }], { duration: 300, easing: 'cubic-bezier(.2,0,0,1)' })
   }
   function regista(i) {
@@ -106,7 +108,9 @@
         if (!e.isIntersecting) return ecra.delete(e.target)
         ecra.add(e.target)
         if (!poupa) adianta(e.target)
+        descodifica(e.target)
       })
+      ja()
     })
   } else frente()
   varre()
@@ -126,6 +130,15 @@
     for (var n = 0; n < ms.length; n++) for (var l = ms[n].addedNodes, m = 0; m < l.length; m++) if (l[m].tagName === 'SCRIPT') script(l[m])
   }).observe(h, { childList: true, subtree: true })
 
+  /* A descodificação pede-se logo que a foto do primeiro ecrã chega, e cada resposta (fotos vistas, foto carregada,
+     foto descodificada, letras prontas) volta a perguntar se já se pode abrir: não se espera pelo relógio. */
+  function ja() { if (rel) tique() }
+  function descodifica(i) {
+    if (aDescod.has(i) || !i.complete || !i.naturalWidth) return
+    aDescod.add(i)
+    var f = function () { descod.add(i); ja() }
+    if (i.decode) i.decode().then(f, f); else f()
+  }
   function imagens() {
     var ok = true
     porVer.forEach(function (i) { if (i.isConnected) ok = false; else porVer.delete(i) })
@@ -135,10 +148,7 @@
       if (!i.complete) { ok = false; return }
       if (!i.naturalWidth || descod.has(i)) return
       ok = false
-      if (aDescod.has(i)) return
-      aDescod.add(i)
-      var f = function () { descod.add(i) }
-      if (i.decode) i.decode().then(f, f); else f()
+      descodifica(i)
     })
     return ok
   }
@@ -153,7 +163,7 @@
     return ok
   }
   function cartaz(u) {
-    var im = new Image(), f = function () { cart[u] = 2 }
+    var im = new Image(), f = function () { cart[u] = 2; ja() }
     cart[u] = 1
     im.onload = function () { if (im.decode) im.decode().then(f, f); else f() }
     im.onerror = f
@@ -168,10 +178,11 @@
     for (var n = 0; n < k.length; n++) if (k[n].indexOf('__react') === 0) return true
     return !!carga && agora - carga > 600
   }
-  /* Quem chega agora pelo cimo da página vê só o primeiro ecrã. Esse ecrã já vem feito no HTML e não muda quando o
-     React hidrata (medido página a página, com e sem JavaScript): não se espera pela hidratação nem pelos scripts da
-     casa. Quem chega por uma âncora, recarrega ou volta atrás pode cair numa secção que um script monta, e espera
-     por tudo. Uma página cujo primeiro ecrã é montado por um script diz em aaE o seletor que tem de existir. */
+  /* Quem está no cimo da página vê só o primeiro ecrã. Esse ecrã já vem feito no HTML e não muda quando o React
+     hidrata (medido página a página, com e sem JavaScript): não se espera pela hidratação nem pelos scripts da
+     casa. Quem chega por uma âncora, volta atrás ou recarrega a meio da página pode cair numa secção que um script
+     monta, e espera por tudo. Uma página cujo primeiro ecrã depende de um script diz em aaE o seletor que tem de
+     existir. */
   function cimo() {
     return (!nav || nav.type === 'navigate') && location.hash.length < 2 && (w.pageYOffset || 0) < 2
   }
@@ -206,8 +217,10 @@
       return
     }
     if (!tReact && react(agora)) tReact = agora
-    var el = agora - A.p
-    if (el >= MAX || (el >= (reduz ? 0 : A.m || 0) && (d.hidden || desenhado(agora)) && pronto(agora))) destapa(d.hidden)
+    /* A página avalia-se em todos os tiques, também durante o desenho da primeira visita: é essa avaliação que
+       manda descodificar as fotos, e assim já estão prontas quando o desenho acaba. */
+    var el = agora - A.p, p = pronto(agora), des = d.hidden || desenhado(agora)
+    if (el >= MAX || (p && des && el >= (reduz ? 0 : A.m || 0))) destapa(d.hidden)
   }
   function anima(e, quadros, ms, curva) {
     var a = e.animate(quadros, { duration: ms, easing: curva, fill: 'forwards' })
@@ -230,6 +243,7 @@
     limpa()
     frente()
     setTimeout(resto, 900)
+    setTimeout(aquece, 1500)
   }
   /* As secções que os scripts da casa montam empurram a página: quem chegou por uma âncora volta a parar nela. */
   function ancora() {
@@ -239,7 +253,7 @@
     if (e) e.scrollIntoView({ behavior: 'instant', block: 'start' })
   }
   /* Abrir é uma só animação de opacidade na cortina inteira: corre no compositor e não depende do que a página
-     ainda está a fazer. As fotos de baixo só começam a carregar depois (fim), para não disputarem estes 200 ms. */
+     ainda está a fazer. As fotos de baixo só começam a carregar depois (fim), para não disputarem estes 180 ms. */
   function destapa(seco) {
     if (A.f) return
     ancora()
@@ -263,6 +277,7 @@
   if (bloco && !A.f) {
     rel = setInterval(tique, 25)
     w.addEventListener('load', function () { carga = Date.now() })
+    if (d.fonts && d.fonts.ready) d.fonts.ready.then(ja, ja)
   }
 
   /* ---------- saída ---------- */
@@ -282,9 +297,9 @@
     anima(c, [{ opacity: 1 }, { opacity: 0 }], 300, 'ease').onfinish = fim
     rede(fim, 700)
   }
-  /* Ao tocar num link do site, a cortina entra em 140 ms e o monograma desenha-se em 200 ms, aqui, na página que
-     está parada. A página nova pede-se aos 200 ms: quando chega, o desenho já acabou e ela nasce com o mesmo
-     monograma inteiro, sem salto. O HTML da página nova já vem a caminho desde que o dedo tocou no link. */
+  /* Ao tocar num link do site, a cortina entra em 120 ms e o monograma desenha-se em 135 ms, aqui, na página que
+     está parada. A página nova pede-se aos 140 ms: quando chega, o desenho já acabou e ela nasce com o mesmo
+     monograma inteiro, sem salto. O HTML da página nova já está na cache (menu) ou vem a caminho desde o toque. */
   function vai(url) {
     var c = A.c
     saindo = 1
@@ -297,7 +312,7 @@
     A.f = 0
     A.r = 0
     c.className = 'e'
-    c.style.cssText = '--k:.26;--d:0s'
+    c.style.cssText = '--k:.17;--d:0s'
     h.classList.add('aa-c')
     h.appendChild(c)
     segue(url, reduz ? 90 : SAIDA)
@@ -327,6 +342,67 @@
         d.head.appendChild(l)
       } else if (w.fetch) fetch(k, { credentials: 'same-origin' }).catch(function () {})
     } catch (x) {}
+  }
+  /* Com a página à vista, as páginas do menu ficam prontas na cache do navegador, uma de cada vez e com prioridade
+     baixa: o HTML e as fotos do primeiro ecrã (as que o HTML não marca como lazy), escolhidas pelo navegador com o
+     mesmo srcset. Ao tocar no menu, a página nova já não espera pela rede. Não corre com poupança de dados nem em
+     2G; em 3G fica-se pelo HTML. Vale 9 minutos por separador (a cache do GitHub Pages dura 10). */
+  var retem = []
+  function copia(de, para, nomes) {
+    nomes.forEach(function (a) { var v = de.getAttribute(a); if (v) para.setAttribute(a, v) })
+  }
+  function fotoDe(m) {
+    var i0 = m.tagName === 'IMG' ? m : m.querySelector('img'), p = null, i, l, n, s
+    if (!i0) return
+    i = new Image()
+    i.decoding = 'async'
+    i.setAttribute('fetchpriority', 'low')
+    if (m.tagName === 'PICTURE') {
+      p = d.createElement('picture')
+      for (l = m.querySelectorAll('source'), n = 0; n < l.length; n++) {
+        s = d.createElement('source')
+        copia(l[n], s, ['media', 'type', 'sizes', 'srcset'])
+        p.appendChild(s)
+      }
+      p.appendChild(i)
+    }
+    copia(i0, i, ['sizes', 'srcset', 'src'])
+    retem.push(p || i)
+  }
+  function fotosDe(t) {
+    var re = /<img\b[^>]*>/gi, molde = d.createElement('template'), n = 0, m, a, b
+    while (n < 4 && (m = re.exec(t))) {
+      if (/\sloading=["']?lazy/i.test(m[0])) continue
+      a = t.lastIndexOf('<picture', m.index)
+      b = a < 0 ? -1 : t.indexOf('</picture>', a)
+      molde.innerHTML = b > m.index ? t.slice(a, b + 10) : m[0]
+      if (molde.content.firstElementChild) { fotoDe(molde.content.firstElementChild); n++ }
+    }
+  }
+  function aquece() {
+    var lig = navigator.connection, tipo = (lig && lig.effectiveType) || '', fila = [], postas = {}, t = 0
+    var chave = /\/en\//.test(location.pathname) ? 'aaQe' : 'aaQ', l, n, u, k
+    if (saindo || poupa || !w.fetch || /(^|-)2g$/.test(tipo)) return
+    try { t = Number(sessionStorage[chave]) || 0 } catch (x) {}
+    if (Date.now() >= t && Date.now() - t < 54e4) return
+    for (l = d.querySelectorAll('nav a[href]:not([hreflang]),#menu a[href]:not([hreflang])'), n = 0; n < l.length && fila.length < 5; n++) {
+      u = interno(l[n])
+      k = u && u.origin + u.pathname + u.search
+      if (!k || postas[k]) continue
+      postas[k] = 1
+      fila.push(k)
+    }
+    ;(function passo() {
+      var k = fila.shift()
+      if (saindo) return
+      if (!k) { try { sessionStorage[chave] = Date.now() } catch (x) {} return }
+      pedidas[k] = 1
+      fetch(k, { credentials: 'same-origin', priority: 'low' })
+        .then(function (r) { return r.ok ? r.text() : '' })
+        .then(function (t) { if (t && tipo !== '3g') fotosDe(t) })
+        .catch(function () {})
+        .then(function () { setTimeout(passo, 150) })
+    })()
   }
   /* Na fase de bolha e na window, depois dos handlers da página: um link que outro script já tratou
      (preventDefault) não navega, e aqui também não. */
