@@ -171,7 +171,7 @@
       st.textContent='html{overflow-x:clip}#imoveis .onde{display:none}.quem .quem__grelha{display:none}.eq__t em{display:inline}.eq__g{list-style:none;margin:clamp(22px,3vw,40px) 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,5vw,80px)}'
         +'.eq__g li{min-width:0}.quem .eq__g .quem__retrato{width:100%;max-width:500px;margin:0 auto;order:0}.eq__n{margin:clamp(8px,1.4vw,18px) 0 0;font:500 clamp(1.5rem,1.1rem + 1.8vw,2.6rem)/1.04 var(--f-display),Didot,serif;letter-spacing:-.015em;color:var(--azul);font-style:italic}'
         +'.eq__r{margin:8px 0 0;font:600 clamp(.86rem,.8rem + .2vw,1rem)/1.35 var(--f-texto),sans-serif;color:var(--tinta)}.eq__p{margin:10px 0 0;max-width:38ch;text-wrap:pretty;font-size:clamp(.94rem,.88rem + .3vw,1.12rem);line-height:1.5;color:var(--tinta-2)}'
-        +'@media(min-width:900px){.eq__x{max-width:440px;margin-inline:auto;text-align:center}.eq__p{margin-inline:auto;text-wrap:balance}.eq .quem__acoes{justify-content:center;margin-top:44px}.eq__cab{text-align:center}.eq__cab .rotulo{justify-content:center}}';
+        +'@media(min-width:900px){.eq__x{max-width:440px;margin-inline:auto;text-align:center}.eq__p{margin-inline:auto;text-wrap:balance}.eq .quem__acoes{margin-top:44px}}.eq__cab{text-align:center}.eq__cab .rotulo,.eq .quem__acoes{justify-content:center}';
       document.head.appendChild(st);}
     var f1=g.querySelector('.quem__retrato').cloneNode(true),f2=f1.cloneNode(true),L=BASE+'fotos/lopes-equipa-',tam='(min-width:900px) 500px, 46vw';
     [].forEach.call(f1.querySelectorAll('source'),function(x){x.setAttribute('sizes',tam);});
