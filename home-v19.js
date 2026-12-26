@@ -15,7 +15,7 @@
     vC:'Value my home',vL:'homeowner specialist',
     rT:'Those who trusted me, recommend me.',rP:'What the clients I worked with have to say. Translated from Portuguese.',rC:'Value my home'
   }:{
-    oK:'Outdoors',oT:'Na estrada, todos os dias.',oP:'Se vive por aqui, provavelmente já me viu.',
+    oK:'Outdoors',oT:'No centro da localidade, todos os dias.',oP:'Se vive por aqui, provavelmente já me viu.',
     z:[['Porto de Mós','Especialista em proprietários'],['Turquel','Especialista em proprietários'],['Alcobaça','A sua casa é a minha prioridade']],
     oC:'Falar com o André',
     vK:'Valores',vT:'Honestidade. Confiança. Profissionalismo.',vP:'Três palavras à porta de cada negócio.',
@@ -157,12 +157,12 @@
   }
   /* «A equipa» (23/12/2026): a secção #quem-sou passa a mostrar o André e o André Lopes lado a lado.
      O Lopes é assistente do André (palavras dele no grupo, 7 e 23/12). Sem mais factos até ele os mandar. */
-  var EQ=en?{k:'RE/MAX in Alcobaça',t:'The <em>team.</em>',
-    r:['RE/MAX agent since the age of 18','Assistant to André Alves'],
+  var EQ=en?{k:'Central Portugal',t:'The <em>team.</em>',
+    r:['Real estate consultant at RE/MAX since the age of 18','Assistant to André Alves'],
     p:['Born and raised in Turquel. He started in real estate at 18 and has lived and breathed it ever since.','He works side by side with André.'],
     c:'Talk to us on WhatsApp',h:'André’s story',a:'André Lopes, assistant to André Alves, in a dark RE/MAX blazer and red tie, smiling'}
-   :{k:'RE/MAX em Alcobaça',t:'A <em>equipa.</em>',
-    r:['Consultor RE/MAX desde os 18 anos','Assistente do André Alves'],
+   :{k:'Zona Centro do País',t:'A <em>equipa.</em>',
+    r:['Consultor Imobiliário na RE/MAX desde os 18 anos','Assistente do André Alves'],
     p:['Nasceu e cresceu em Turquel. Entrou no imobiliário aos 18 anos e desde então respira imobiliário.','Trabalha lado a lado com o André.'],
     c:'Falar connosco no WhatsApp',h:'A história do André',a:'André Lopes, assistente do André Alves, de blazer RE/MAX escuro e gravata vermelha, a sorrir'};
   function equipaMonta(quem){
@@ -203,7 +203,7 @@
     r.innerHTML='<div class="contentor op__cab"><h2 class="v19__t" id="rev-t">'+T.rT+'</h2><p class="op__lead">'+T.rP+'</p></div>'
       +'<div class="op__janela"><ul class="op__fila">'+OP.map(function(o){return '<li class="op__c"><div class="op__q"><span class="op__i" aria-hidden="true">'+o[1].charAt(0)+'</span><div><b>'+o[1]+'</b><small>'+CL+'</small></div></div><blockquote'+(en?'':' lang="pt"')+'><p>'+(en?'“'+o[2]+'”':'«'+o[0]+'»')+'</p></blockquote></li>';}).join('')+'</ul></div>'
       +'<div class="contentor"><div class="v19__acoes"><a class="btn" href="'+AV+'" data-cta="opinioes-avaliar">'+T.rC+'</a></div></div>';
-    quem.after(o);plMonta(document.getElementById('pl-out'),T.z.reduce(function(a,z,i){var k=i+1,c='«'+z[1]+'»';if(i!==1)a.push({img:BASE+'fotos/painel-'+k+'-1400.webp',alt:(en?'André Alves billboard in ':'Outdoor do André Alves em ')+z[0],note:z[0],title:z[0],sub:c});a.push({img:BASE+'fotos/outdoor-v19-'+k+'-1400.webp',alt:(en?'The billboard on the road in ':'O outdoor na estrada em ')+z[0],note:z[0]+(en?', on the road':', na estrada'),title:z[0]+(en?', on the road':', na estrada'),sub:c});if(i===2)a.push({img:BASE+'fotos/outdoor-v19-5-1400.webp',alt:(en?'The billboard up close in ':'O outdoor de perto em ')+z[0],note:z[0]+(en?', up close':', de perto'),title:z[0]+(en?', up close':', de perto'),sub:c});return a;},[]),{label:'Outdoors',prev:en?'Previous':'Anterior',next:en?'Next':'Seguinte'});o.after(v);imo.before(r);filaMonta(r.querySelector('.op__fila'));
+    quem.after(o);plMonta(document.getElementById('pl-out'),T.z.reduce(function(a,z,i){var k=i+1,c='«'+z[1]+'»';if(i!==1)a.push({img:BASE+'fotos/painel-'+k+'-1400.webp',alt:(en?'André Alves billboard in ':'Outdoor do André Alves em ')+z[0],note:z[0],title:z[0],sub:c});a.push({img:BASE+'fotos/outdoor-v19-'+k+'-1400.webp',alt:(en?'The billboard in the centre of ':'O outdoor no centro de ')+z[0],note:(en?'In the centre of ':'No centro de ')+z[0],title:(en?'In the centre of ':'No centro de ')+z[0],sub:c});if(i===2)a.push({img:BASE+'fotos/outdoor-v19-5-1400.webp',alt:(en?'The billboard up close in ':'O outdoor de perto em ')+z[0],note:z[0]+(en?', up close':', de perto'),title:z[0]+(en?', up close':', de perto'),sub:c});return a;},[]),{label:'Outdoors',prev:en?'Previous':'Anterior',next:en?'Next':'Seguinte'});o.after(v);imo.before(r);filaMonta(r.querySelector('.op__fila'));
   }
   var t=0,id=setInterval(function(){t++;monta();if(t>40)clearInterval(id);},250);
   if(document.readyState!=='loading')monta();else document.addEventListener('DOMContentLoaded',monta);

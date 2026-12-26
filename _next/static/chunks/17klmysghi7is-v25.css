@@ -850,3 +850,14 @@ html body .form-av .chip span{min-height:48px}
 }
 @keyframes v24-surge{from{opacity:0}}
 @keyframes v24-sobe{from{opacity:0;transform:translateY(8px)}}
+
+/* v25 (26/12/2026): selo da Sobre com «Premiado a nível nacional», bandeira de Portugal e balão RE/MAX */
+.sobre-topo__foto figcaption.sobre-topo__selo.selo25{display:grid;grid-template-columns:62px minmax(0,1fr);align-items:center;column-gap:14px;row-gap:12px;max-width:290px;padding:16px 20px 14px 16px}
+.selo25 .selo25__sinais{display:flex;align-items:center;justify-content:center}
+.selo25 .selo25__sinais img{display:block;-webkit-mask-image:none;mask-image:none;filter:none;aspect-ratio:auto;border-radius:0;box-shadow:none}
+.selo25 .selo25__sinais img.selo25__pt{width:36px;height:36px;border-radius:50%;box-shadow:0 0 0 2px #fff,0 6px 14px -6px #0b153073}
+.selo25 .selo25__sinais img.selo25__balao{width:34px;height:43px;margin-left:-9px;filter:drop-shadow(0 4px 6px #0b153040)}
+.selo25 .selo25__nac{font-weight:600;font-size:.95rem;line-height:1.25;color:var(--tinta)}
+.selo25::before{content:"";grid-column:1/-1;grid-row:2;height:1px;background:#0b15301f}
+.selo25>b{text-align:center}
+@media(max-width:899px){.sobre-topo__foto figcaption.sobre-topo__selo.selo25{grid-template-columns:54px minmax(0,1fr);column-gap:10px;row-gap:9px;max-width:236px;padding:12px 14px 10px 12px}.selo25 .selo25__sinais img.selo25__pt{width:30px;height:30px}.selo25 .selo25__sinais img.selo25__balao{width:29px;height:37px}.selo25 .selo25__nac{font-size:.86rem}}

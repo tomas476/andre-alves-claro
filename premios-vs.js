@@ -2,12 +2,12 @@
    logótipo verdadeiro de cada prémio RE/MAX, o nome, os anos e a meta que bateu. Tudo à vista, sem deslizar. */
 (function(){
   var en=(document.documentElement.lang||'').indexOf('en')===0;
-  var ORDEM=['balao','cem','executive','presidente','golden','estrela'];
-  var NOME={balao:'Balão de Prata',cem:'100% Club',executive:'Executive',presidente:'Presidente',golden:'Golden Club',estrela:'Estrela'};
-  var META=en?{balao:'Over €250k billed in his career',cem:'Over €100k billed in one year',executive:'Over €75k billed in one year',presidente:'Over €50k billed in one year',golden:'Over €40k billed in 3 months',estrela:'Over €35k billed in one year'}
-            :{balao:'Mais de 250 mil € faturados na carreira',cem:'Mais de 100 mil € faturados num ano',executive:'Mais de 75 mil € faturados num ano',presidente:'Mais de 50 mil € faturados num ano',golden:'Mais de 40 mil € faturados em 3 meses',estrela:'Mais de 35 mil € faturados num ano'};
-  var CURTA=en?{balao:'€250k+ career',cem:'€100k+ a year',executive:'€75k+ a year',presidente:'€50k+ a year',golden:'€40k+ in 3 months',estrela:'€35k+ a year'}
-            :{balao:'+250 mil € na carreira',cem:'+100 mil € num ano',executive:'+75 mil € num ano',presidente:'+50 mil € num ano',golden:'+40 mil € em 3 meses',estrela:'+35 mil € num ano'};
+  var ORDEM=['balao','gold','cem','executive','presidente','golden','estrela'];
+  var NOME={balao:'Balão de Prata',gold:'Gold',cem:'100% Club',executive:'Executive',presidente:'Presidente',golden:'Golden Club',estrela:'Estrela'};
+  var META=en?{balao:'Over €250k billed in his career',gold:'Over €175k billed in one year',cem:'Over €100k billed in one year',executive:'Over €75k billed in one year',presidente:'Over €50k billed in one year',golden:'Over €40k billed in 3 months',estrela:'Over €35k billed in one year'}
+            :{balao:'Mais de 250 mil € faturados na carreira',gold:'Mais de 175 mil € faturados num ano',cem:'Mais de 100 mil € faturados num ano',executive:'Mais de 75 mil € faturados num ano',presidente:'Mais de 50 mil € faturados num ano',golden:'Mais de 40 mil € faturados em 3 meses',estrela:'Mais de 35 mil € faturados num ano'};
+  var CURTA=en?{balao:'€250k+ career',gold:'€175k+ a year',cem:'€100k+ a year',executive:'€75k+ a year',presidente:'€50k+ a year',golden:'€40k+ in 3 months',estrela:'€35k+ a year'}
+            :{balao:'+250 mil € na carreira',gold:'+175 mil € num ano',cem:'+100 mil € num ano',executive:'+75 mil € num ano',presidente:'+50 mil € num ano',golden:'+40 mil € em 3 meses',estrela:'+35 mil € num ano'};
   function monta(){
     var e=document.querySelector('#premios .premios__escada')||document.querySelector('#premios .pv-1');
     if(!e||document.querySelector('#premios .pvs'))return;
